@@ -28,7 +28,14 @@
     ville: C.ville,
     dateLimiteTexte: R.dateLimiteTexte,
     listeTexte: C.listeMariage && C.listeMariage.texte,
+    suppressionAvant: C.confidentialite && C.confidentialite.suppressionAvant,
   };
+
+  // Le lien « En savoir plus » ouvre la notice de confidentialité repliée en bas de page
+  var notice = $("#confidentialite");
+  function ouvrirNotice() { if (notice) notice.open = true; }
+  $$("a[href='#confidentialite']").forEach(function (a) { a.addEventListener("click", ouvrirNotice); });
+  if (location.hash === "#confidentialite") ouvrirNotice();
   $$("[data-bind]").forEach(function (n) {
     var v = valeurs[n.getAttribute("data-bind")];
     if (rempli(v)) n.textContent = v;

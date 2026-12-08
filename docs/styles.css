@@ -44,39 +44,29 @@ a { color: inherit; }
 }
 .hero-inner { width: 100%; text-align: center; }
 
+/* Prénoms : italique espacé, comme sur le faire-part */
 .prenom {
   margin: 0;
-  font-size: clamp(1.15rem, 4.2vw, 1.6rem);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
   font-weight: 500;
-  letter-spacing: 0.38em;
-  text-transform: uppercase;
-  padding-left: 0.38em; /* compense l'espacement de la dernière lettre */
+  font-style: italic;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em; /* compense l'espacement de la dernière lettre */
 }
 
-.oui-wrap {
+/* Le « oui » calligraphié du faire-part (image vectorielle retracée) */
+.oui-calli {
+  display: block;
+  width: min(calc(100% + 1.5rem), 44rem);
+  height: auto;
+  margin: 0.4rem auto 0.6rem;
+  /* les lettres « oui » sont un peu à droite du centre du tracé : on recentre sur elles, comme sur le carton */
+  transform: translateX(-3.5%);
   position: relative;
-  height: clamp(7rem, 30vw, 11rem);
-  display: grid;
-  place-items: center;
-  margin: 0.25rem 0;
-}
-.trait {
-  position: absolute;
-  left: -1.25rem; right: -1.25rem;
-  top: 50%;
-  width: calc(100% + 2.5rem);
-  height: 40%;
-  transform: translateY(-38%);
-  color: var(--encre);
-}
-.oui {
-  position: relative;
-  font-family: var(--script);
-  font-size: clamp(6rem, 30vw, 10.5rem);
-  line-height: 1;
-  padding: 0 0.15em;
-  transform: translateY(-0.06em);
-  -webkit-text-stroke: 0.6px var(--encre); /* trait un peu plus appuyé, façon pinceau */
+  left: 50%;
+  translate: -50% 0;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .date-lettres {
@@ -324,7 +314,42 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
 
 /* ---------- Pied de page ---------- */
 .pied { text-align: center; padding: 4rem 1rem 3rem; color: var(--encre-douce); font-size: 0.95rem; }
-.oui-petit { font-family: var(--script); font-size: 3.5rem; line-height: 1; margin: 0 0 0.5rem; color: var(--encre); }
+.oui-petit { display: block; width: 11rem; height: auto; margin: 0 auto 0.75rem; transform: translateX(-3.5%); }
+
+/* ---------- Mentions de confidentialité ---------- */
+.mention-form {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--encre-douce);
+  text-align: center;
+}
+.mention-form a { text-underline-offset: 3px; }
+
+.confidentialite {
+  max-width: var(--largeur);
+  margin: 2.5rem auto 0;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.confidentialite summary {
+  cursor: pointer;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  list-style: none;
+  padding: 0.5rem;
+}
+.confidentialite summary::-webkit-details-marker { display: none; }
+.confidentialite summary::after { content: " +"; }
+.confidentialite[open] summary::after { content: " –"; }
+.confidentialite dl { margin: 1rem 0 0; padding: 1.25rem 1.25rem 0.25rem; border-top: 1px solid var(--filet); }
+.confidentialite dt { font-weight: 600; color: var(--encre); }
+.confidentialite dd { margin: 0 0 0.9rem; }
 
 /* ---------- Écrans plus larges ---------- */
 @media (min-width: 700px) {

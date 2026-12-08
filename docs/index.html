@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <!-- Sécurité : la page ne peut charger que ses propres fichiers, les polices Google,
+  <!-- Sécurité : la page ne peut charger que ses propres fichiers (polices comprises),
        et n'envoyer des données qu'au script Google des réponses. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fbfaf7">
   <title>Notre mariage — 22 mai 2027</title>
@@ -14,9 +14,9 @@
   <meta property="og:title" content="Notre mariage — 22 mai 2027">
   <meta property="og:description" content="Toutes les informations sur notre mariage et le formulaire de réponse.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
 </head>
@@ -26,13 +26,8 @@
   <header class="hero" id="accueil">
     <div class="hero-inner">
       <p class="prenom" data-bind="prenom1"></p>
-      <div class="oui-wrap" aria-hidden="true">
-        <svg class="trait" viewBox="0 0 1000 120" preserveAspectRatio="none" focusable="false">
-          <path d="M0,74 C120,70 210,58 300,64 C360,68 395,82 430,78 M570,70 C640,58 720,62 800,66 C880,70 940,60 1000,56"
-                fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-        <span class="oui">oui</span>
-      </div>
+      <!-- Le « oui » calligraphié, retracé depuis le faire-part (tools/trace-oui.cjs) -->
+      <img class="oui-calli" src="assets/oui.svg" width="1680" height="380" alt="oui">
       <p class="prenom" data-bind="prenom2"></p>
       <p class="date-lettres" data-bind="dateEnLettres"></p>
       <a class="bouton bouton-clair" href="#reponse">Répondre</a>
@@ -154,6 +149,12 @@
         <p class="erreur" id="erreur" role="alert" aria-live="assertive"></p>
 
         <button type="submit" class="bouton bouton-plein" id="envoyer">Envoyer ma réponse</button>
+
+        <p class="mention-form">
+          Vos réponses servent uniquement à l'organisation de notre mariage. Elles ne sont lues que par nous,
+          et seront supprimées au plus tard le <span data-bind="suppressionAvant"></span>.
+          <a href="#confidentialite">En savoir plus</a>
+        </p>
       </form>
 
       <div class="merci" id="merci" hidden tabindex="-1">
@@ -177,8 +178,26 @@
   </main>
 
   <footer class="pied">
-    <p class="oui-petit" aria-hidden="true">oui</p>
+    <img class="oui-petit" src="assets/oui.svg" width="1680" height="380" alt="" aria-hidden="true">
     <p><span data-bind="prenom1"></span> &amp; <span data-bind="prenom2"></span> · <span data-bind="dateCourte"></span></p>
+
+    <details class="confidentialite" id="confidentialite">
+      <summary>Confidentialité &amp; données personnelles</summary>
+      <dl>
+        <dt>Qui</dt>
+        <dd><span data-bind="prenom1"></span> et <span data-bind="prenom2"></span>, à titre privé, pour l'organisation de notre mariage.</dd>
+        <dt>Quelles données</dt>
+        <dd>Uniquement ce que vous saisissez dans le formulaire&nbsp;: noms, présence, nombre de personnes, régime alimentaire ou allergies (si vous choisissez de les indiquer), et, si vous le souhaitez, vos coordonnées et un message.</dd>
+        <dt>Pourquoi</dt>
+        <dd>Organiser la réception&nbsp;: liste des invités, repas, informations pratiques. Rien n'est vendu, partagé ni utilisé à d'autres fins.</dd>
+        <dt>Où</dt>
+        <dd>Dans un tableur privé hébergé par Google, accessible à nous seuls. Le site est hébergé par GitHub. Il n'utilise ni cookie, ni mesure d'audience, ni publicité&nbsp;; votre navigateur garde seulement en mémoire, sur votre appareil, le fait que vous avez déjà répondu.</dd>
+        <dt>Combien de temps</dt>
+        <dd>Les réponses seront supprimées au plus tard le <span data-bind="suppressionAvant"></span>.</dd>
+        <dt>Vos droits</dt>
+        <dd>Vous pouvez à tout moment nous demander de consulter, corriger ou supprimer vos informations (voir «&nbsp;Contact&nbsp;» ci-dessus). Vous pouvez aussi vous adresser à l'autorité de protection des données de votre pays (APD en Belgique, CNIL en France).</dd>
+      </dl>
+    </details>
   </footer>
 
   <script src="app.js"></script>

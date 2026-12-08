@@ -8,13 +8,13 @@
  */
 window.MARIAGE = {
   // Prénoms tels qu'ils figurent sur le faire-part
-  prenom1: "[Prénom 1]",
-  prenom2: "[Prénom 2]",
+  prenom1: "Katia",
+  prenom2: "Bruno",
 
   // Date (affichée en lettres comme sur le faire-part)
-  dateEnLettres: ["vingt-deux mai", "deux mille vingt-sept"],
+  dateEnLettres: ["Vingt-deux mai", "deux mille vingt-sept"],
   dateCourte: "22 mai 2027",
-  ville: "[Ville]",
+  ville: "Pecq, Belgique",
 
   // Réponses
   reponse: {
@@ -24,6 +24,11 @@ window.MARIAGE = {
     // Adresse de l'application Google Apps Script (voir GUIDE.md, étape 2).
     // Laissée vide = mode démonstration (rien n'est enregistré).
     urlAppsScript: "https://script.google.com/macros/s/AKfycbyKu9xZA2eYAkLwDO_FW7ZYnQdoX4TGddayd9oiKG7HrpPLJWEH6WfGOhFixP7EzjSt/exec",
+  },
+
+  // Confidentialité (RGPD) : date à laquelle vous vous engagez à supprimer les réponses
+  confidentialite: {
+    suppressionAvant: "31 août 2027",
   },
 
   // Programme. "note" est facultatif : utile pour préciser à qui s'adresse un moment.
@@ -54,7 +59,6 @@ window.MARIAGE = {
 
   // Contacts pour toute question
   contacts: [
-    { nom: "[Prénom]", telephone: "[06 00 00 00 00]", email: "" },
-    { nom: "[Prénom]", telephone: "[06 00 00 00 00]", email: "" },
+    { nom: "Katia & Bruno", telephone: "", email: "bkmiami18@gmail.com" },
   ],
 };

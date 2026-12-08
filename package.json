@@ -8,8 +8,11 @@
     "qr": "node tools/make-qr.mjs"
   },
   "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/mrs-saint-delafield": "^5.3.1",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0",
+    "potrace": "^2.1.8",
     "qrcode": "^1.5.4",
     "sharp": "^0.35.5"
   }
