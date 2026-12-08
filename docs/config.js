@@ -23,7 +23,7 @@ window.MARIAGE = {
     dateLimiteTexte: "1er mars 2027",
     // Adresse de l'application Google Apps Script (voir GUIDE.md, étape 2).
     // Laissée vide = mode démonstration (rien n'est enregistré).
-    urlAppsScript: "",
+    urlAppsScript: "https://script.google.com/macros/s/AKfycbyKu9xZA2eYAkLwDO_FW7ZYnQdoX4TGddayd9oiKG7HrpPLJWEH6WfGOhFixP7EzjSt/exec",
   },
 
   // Programme. "note" est facultatif : utile pour préciser à qui s'adresse un moment.
