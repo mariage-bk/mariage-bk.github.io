@@ -110,7 +110,19 @@ function installer() {
   if (!syn) syn = ss.insertSheet(ONGLET_SYNTHESE);
   syn.clear();
   const R = "'" + ONGLET_REPONSES + "'!";
-  // Libellés (texte) puis formules (syntaxe anglaise, quelle que soit la langue du tableur)
+
+  // Un tableur réglé en français sépare les arguments par « ; » au lieu de « , ».
+  // On teste lequel il accepte, puis on écrit toutes les formules avec le bon séparateur.
+  const essai = syn.getRange("Z1");
+  essai.setFormula("=SUM(1,2)");
+  SpreadsheetApp.flush();
+  const sep = essai.getValue() === 3 ? "," : ";";
+  essai.clear();
+  const F = function (cellule, formule) {
+    syn.getRange(cellule).setFormula(formule.replace(/,/g, sep));
+  };
+
+  // Libellés (texte) puis formules
   syn.getRange("A1").setValue("Synthèse des réponses");
   const indicateurs = [
     ["A3", "Réponses reçues", "B3", "=COUNTA(" + R + "B2:B)"],
@@ -122,11 +134,11 @@ function installer() {
   ];
   indicateurs.forEach(function (x) {
     syn.getRange(x[0]).setValue(x[1]);
-    syn.getRange(x[2]).setFormula(x[3]);
+    F(x[2], x[3]);
   });
   syn.getRange("A10").setValue("Doublons possibles (même nom envoyé plusieurs fois)");
   syn.getRange("A11").setValue("→ Gardez la réponse la plus récente et supprimez l'ancienne ligne dans « Réponses » pour que les totaux restent justes.");
-  syn.getRange("A12").setFormula(
+  F("A12",
     '=IFERROR(FILTER(UNIQUE(' + R + 'B2:B),UNIQUE(' + R + 'B2:B)<>"",COUNTIF(' + R + 'B2:B,UNIQUE(' + R + 'B2:B))>1),"Aucun")'
   );
   syn.getRange("A1").setFontWeight("bold").setFontSize(14);
@@ -136,9 +148,9 @@ function installer() {
 
   // Régimes et allergies, pour le traiteur
   syn.getRange("D1").setValue("Régimes / allergies (réponses « Oui »)").setFontWeight("bold").setFontSize(14);
-  syn.getRange("D3").setFormula(
-    '=IFERROR(FILTER({' + R + 'B2:B,' + R + 'G2:G},' + R + 'G2:G<>"",' + R + 'C2:C="Oui"),"Aucun pour l\'instant")'
-  );
+  syn.getRange("D2:E2").setValues([["Invitation", "Régime / allergies"]]).setFontStyle("italic");
+  F("D3", '=IFERROR(FILTER(' + R + 'B2:B,' + R + 'G2:G<>"",' + R + 'C2:C="Oui"),"Aucun pour l\'instant")');
+  F("E3", '=IFERROR(FILTER(' + R + 'G2:G,' + R + 'G2:G<>"",' + R + 'C2:C="Oui"),"")');
   syn.setColumnWidth(1, 330);
   syn.setColumnWidth(4, 220);
   syn.setColumnWidth(5, 320);
