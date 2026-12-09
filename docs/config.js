@@ -122,5 +122,6 @@ window.MARIAGE = {
   // Contacts pour toute question
   contacts: [
     { nom: "Katia & Bruno", telephone: "", email: "bkmiami18@gmail.com" },
+    { nom: { fr: "Notre wedding planner, Mélissa", nl: "Onze weddingplanner, Mélissa" }, telephone: "", email: "melissa@organisation-dday.com" },
   ],
 };
