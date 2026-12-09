@@ -108,16 +108,16 @@
       ]);
     },
     contacts: function (c) {
-      var enfants = [el("span", { "class": "nom", texte: tr(c.nom) || "" })];
-      if (rempli(c.telephone)) {
-        enfants.push(" · ");
-        enfants.push(el("a", { href: "tel:" + c.telephone.replace(/[^\d+]/g, ""), texte: c.telephone }));
-      }
-      if (rempli(c.email)) {
-        enfants.push(" · ");
-        enfants.push(el("a", { href: "mailto:" + c.email, texte: c.email }));
-      }
-      return el("li", {}, enfants);
+      // Le nom sur une ligne, les coordonnées en dessous
+      var coordonnees = [];
+      if (rempli(c.telephone)) coordonnees.push(el("a", { href: "tel:" + c.telephone.replace(/[^\d+]/g, ""), texte: c.telephone }));
+      if (rempli(c.email)) coordonnees.push(el("a", { href: "mailto:" + c.email, texte: c.email }));
+      var ligne = el("span", { "class": "coordonnees" });
+      coordonnees.forEach(function (a, i) {
+        if (i) ligne.appendChild(document.createTextNode(" · "));
+        ligne.appendChild(a);
+      });
+      return el("li", {}, [el("span", { "class": "nom", texte: tr(c.nom) || "" }), coordonnees.length ? ligne : null]);
     },
   };
 

@@ -8,6 +8,15 @@
   --serif: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
   --script: "Mrs Saint Delafield", "Brush Script MT", cursive;
   --largeur: 38rem;
+
+  /* Échelle typographique : six tailles, pas une de plus.
+     Règle : une information secondaire n'est jamais plus grande qu'un titre de section.
+     Seules exceptions : les prénoms et le « Merci ! » calligraphié, qui font écho au faire-part. */
+  --t-titre: 1.125rem;     /* titres de section, en capitales espacées */
+  --t-corps: 1.125rem;     /* texte courant et noms des éléments (en gras) */
+  --t-detail: 1rem;        /* précisions : lieux, adresses, prix, coordonnées, sous-titres */
+  --t-note: 0.875rem;      /* mentions, bas de page, confidentialité */
+  --t-etiquette: 0.75rem;  /* petites capitales : menu, boutons, libellés, liens */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,8 +29,8 @@ body {
   background: var(--papier);
   color: var(--encre);
   font-family: var(--serif);
-  font-size: 1.1875rem;
-  line-height: 1.55;
+  font-size: var(--t-corps);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -29,7 +38,7 @@ body {
 a { color: inherit; }
 
 /* Chiffres alignés dans les capitales (Cormorant a des chiffres « elzéviriens » par défaut) */
-.prenom, .bouton, .menu, .section h2, .champ label, .champ legend, .carte h3, .programme .heure, input { font-variant-numeric: lining-nums; }
+body { font-variant-numeric: lining-nums; }
 [hidden] { display: none !important; }
 
 /* ---------- Accueil ---------- */
@@ -70,13 +79,13 @@ a { color: inherit; }
 .date-lettres {
   margin: 4.5rem 0 2.5rem;
   font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.35;
+  font-size: var(--t-corps);
+  line-height: 1.4;
   white-space: pre-line;
 }
 
 .bouton-clair { min-width: 12rem; }
-.avant-le { margin: 0.75rem 0 0; font-style: italic; color: var(--encre-douce); }
+.avant-le { margin: 0.75rem 0 0; font-size: var(--t-detail); font-style: italic; color: var(--encre-douce); }
 
 .defiler {
   position: absolute;
@@ -84,7 +93,7 @@ a { color: inherit; }
   left: 50%;
   transform: translateX(-50%);
   text-decoration: none;
-  font-size: 1.4rem;
+  font-size: var(--t-corps);
   color: var(--encre-douce);
   padding: 0.5rem 1rem;
 }
@@ -93,12 +102,12 @@ a { color: inherit; }
 .bouton {
   display: inline-block;
   font-family: var(--serif);
-  font-size: 0.85rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
-  padding: 0.95rem 1.4rem;
+  padding: 1rem 1.5rem;
   border: 1px solid var(--encre);
   background: transparent;
   color: var(--encre);
@@ -128,12 +137,16 @@ a { color: inherit; }
   border-bottom: 1px solid var(--filet);
 }
 .menu a {
-  font-size: 0.78rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
   padding: 0.2rem 0;
+}
+@media (max-width: 420px) {
+  .menu { gap: 0.2rem 1rem; padding: 0.75rem 0.75rem; }
+  .menu a { letter-spacing: 0.14em; }
 }
 .menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -172,9 +185,9 @@ a { color: inherit; }
 .section h2 {
   margin: 0 0 0.5rem;
   text-align: center;
-  font-size: 1rem;
+  font-size: var(--t-titre);
   font-weight: 600;
-  letter-spacing: 0.35em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
 }
 .section h2::after {
@@ -187,6 +200,7 @@ a { color: inherit; }
 }
 .sous-titre {
   text-align: center;
+  font-size: var(--t-detail);
   font-style: italic;
   color: var(--encre-douce);
   margin: 1rem 0 2.5rem;
@@ -219,10 +233,10 @@ a { color: inherit; }
   border-bottom: 1px solid var(--filet);
 }
 .programme li:last-child { border-bottom: 0; }
-.programme .heure { font-style: italic; font-size: 1.25rem; }
-.programme .titre { font-weight: 600; letter-spacing: 0.06em; }
-.programme .detail { display: block; color: var(--encre-douce); }
-.programme .note { display: block; font-style: italic; font-size: 0.95rem; color: var(--encre-douce); }
+.programme .heure { font-style: italic; }
+.programme .titre { font-weight: 600; letter-spacing: 0.04em; }
+.programme .detail { display: block; font-size: var(--t-detail); color: var(--encre-douce); }
+.programme .note { display: block; font-size: var(--t-detail); font-style: italic; color: var(--encre-douce); }
 
 /* Lieux */
 .cartes { display: grid; gap: 1.5rem; }
@@ -233,17 +247,16 @@ a { color: inherit; }
   background: #fff;
 }
 .carte h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
+  margin: 0 0 0.3rem;
+  font-size: var(--t-corps);
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
-.carte address { font-style: normal; color: var(--encre-douce); }
-.carte .note { font-style: italic; font-size: 0.95rem; margin: 0.5rem 0 0; }
+.carte address { font-size: var(--t-detail); font-style: normal; color: var(--encre-douce); }
+.carte .note { font-size: var(--t-detail); font-style: italic; margin: 0.5rem 0 0; }
 .carte .itineraires { margin: 1rem 0 0; display: flex; justify-content: center; gap: 1.5rem; }
 .carte .itineraires a {
-  font-size: 0.8rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -253,33 +266,34 @@ a { color: inherit; }
 /* Hébergements */
 .hebergements { list-style: none; margin: 0 0 1.5rem; padding: 0; text-align: center; }
 .hebergements li { padding: 1.1rem 0; border-bottom: 1px solid var(--filet); }
-.hebergements .nom { display: block; font-weight: 600; letter-spacing: 0.06em; }
-.hebergements .detail { display: block; color: var(--encre-douce); font-size: 1.02rem; }
+.hebergements .nom { display: block; font-weight: 600; letter-spacing: 0.04em; }
+.hebergements .detail { display: block; color: var(--encre-douce); font-size: var(--t-detail); }
 .hebergements .detail + .detail { font-style: italic; }
 .hebergements .lien { display: block; margin-top: 0.35rem; }
 .hebergements .lien a {
-  font-size: 0.74rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   text-underline-offset: 4px;
 }
-#voir-tout { font-size: 1.05rem; }
+#voir-tout { font-size: var(--t-detail); }
 
 /* Liste de mariage */
 .texte-liste { margin: 1.5rem 0 0; }
 .virement { margin: 2rem auto 0; padding: 1.5rem 1.25rem; max-width: 26rem; text-align: center; border: 1px solid var(--filet); background: #fff; }
-.virement-intro { margin: 0 0 1rem; font-style: italic; color: var(--encre-douce); }
+.virement-intro { margin: 0 0 1.1rem; font-size: var(--t-detail); font-style: italic; color: var(--encre-douce); }
 .virement dl { margin: 0; }
-.virement dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
-.virement dd { margin: 0 0 0.8rem; font-variant-numeric: lining-nums; user-select: all; }
+.virement dt { font-size: var(--t-etiquette); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--encre-douce); }
+.virement dd { margin: 0.1rem 0 0.9rem; font-size: var(--t-detail); letter-spacing: 0.03em; user-select: all; }
 .virement dd:last-child { margin-bottom: 0; }
 
 /* Contacts */
 .contacts { list-style: none; margin: 0; padding: 0; text-align: center; }
-.contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); }
+.contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); font-size: var(--t-detail); }
 .contacts li:last-child { border-bottom: 0; }
-.contacts .nom { font-weight: 600; letter-spacing: 0.06em; }
+.contacts .nom { display: block; font-weight: 600; letter-spacing: 0.04em; }
+.contacts .coordonnees { display: block; color: var(--encre-douce); overflow-wrap: anywhere; }
 .contacts a { text-underline-offset: 4px; }
 
 /* Choix de la langue (en haut à droite) */
@@ -291,7 +305,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: 0.15rem;
-  font-size: 0.78rem;
+  font-size: var(--t-etiquette);
   color: var(--filet);
 }
 .langues button {
@@ -313,7 +327,7 @@ form { margin-top: 1rem; }
 .champ { margin: 0 0 1.75rem; border: 0; padding: 0; min-width: 0; }
 .champ label, .champ legend {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -326,7 +340,7 @@ form { margin-top: 1rem; }
 input[type="text"], input[type="number"], textarea {
   width: 100%;
   font: inherit;
-  font-size: 1.1rem; /* ≥ 16px : évite le zoom automatique sur iPhone */
+  font-size: var(--t-detail); /* 16 px : en dessous, l'iPhone zoome automatiquement */
   color: var(--encre);
   background: transparent;
   border: 0;
@@ -352,7 +366,7 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
   text-align: center;
   padding: 0.9rem 0.5rem;
   border: 1px solid var(--encre);
-  font-size: 1.05rem;
+  font-size: var(--t-corps);
   font-style: italic;
   letter-spacing: 0;
   text-transform: none;
@@ -365,12 +379,12 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
 
 .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-.erreur { color: var(--erreur); font-style: italic; min-height: 1.5em; margin: 0 0 1rem; text-align: center; }
+.erreur { color: var(--erreur); font-size: var(--t-detail); font-style: italic; min-height: 1.5em; margin: 0 0 1rem; text-align: center; }
 
 .merci, .clos, .deja-repondu { text-align: center; padding: 2rem 1rem; border: 1px solid var(--filet); background: #fff; }
 .merci:focus { outline: none; }
-.merci-titre { font-family: var(--script); font-size: 4.5rem; line-height: 1; margin: 0 0 1rem; }
-.note-demo { font-size: 0.9rem; font-style: italic; color: var(--erreur); }
+.merci-titre { font-family: var(--script); font-size: 4rem; line-height: 1; margin: 0 0 1rem; }
+.note-demo { font-size: var(--t-note); font-style: italic; color: var(--erreur); }
 .deja-repondu { margin-bottom: 2rem; }
 .lien-bouton {
   font: inherit;
@@ -385,13 +399,13 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
 }
 
 /* ---------- Pied de page ---------- */
-.pied { text-align: center; padding: 4rem 1rem 3rem; color: var(--encre-douce); font-size: 0.95rem; }
+.pied { text-align: center; padding: 4rem 1rem 3rem; color: var(--encre-douce); font-size: var(--t-note); }
 .oui-petit { display: block; width: 11rem; height: auto; margin: 0 auto 0.75rem; transform: translateX(-3.5%); }
 
 /* ---------- Mentions de confidentialité ---------- */
 .mention-form {
   margin: 1rem 0 0;
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   line-height: 1.45;
   font-style: italic;
   color: var(--encre-douce);
@@ -403,13 +417,13 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
   max-width: var(--largeur);
   margin: 2.5rem auto 0;
   text-align: left;
-  font-size: 0.85rem;
+  font-size: var(--t-note);
   line-height: 1.5;
 }
 .confidentialite summary {
   cursor: pointer;
   text-align: center;
-  font-size: 0.72rem;
+  font-size: var(--t-etiquette);
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
