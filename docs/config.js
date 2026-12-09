@@ -105,13 +105,13 @@ window.MARIAGE = {
   // Les coordonnées bancaires et Wero ne s'affichent que si elles sont remplies.
   listeMariage: {
     texte: {
-      fr: "Votre présence à nos côtés est notre plus beau cadeau. Pour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour de la réception.",
-      nl: "Jullie aanwezigheid is ons mooiste geschenk. Wie ons toch graag iets wil geven, vindt op de dag van het feest een cadeaudoos in de zaal.",
+      fr: "Votre présence à nos côtés est notre plus beau cadeau.\nPour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour de la réception.",
+      nl: "Jullie aanwezigheid is ons mooiste geschenk.\nWie ons toch graag iets wil geven, vindt op de dag van het feest een cadeaudoos in de zaal.",
     },
     iban: "FR76 4061 8804 7000 0404 8906 597",          // ex. "FR76 4061 8804 7000 0404 8906 597"
     bic: "BOUS FRPP XXX",           // facultatif
     titulaire: "Katia Demeester & Bruno Butruille",     // ex. "Katia Demeester & Bruno Butruille"
-    communication: { fr: "Mariage Katia & Bruno", nl: "Huwelijk Katia & Bruno" },
+    communication: "", // mention à indiquer avec le virement (vide = non affichée)
     wero: "",          // numéro de téléphone ou e-mail associé à Wero
     lien: "",          // autre lien éventuel (cagnotte…), affiché en bouton
     libelleLien: { fr: "Participer en ligne", nl: "Online bijdragen" },

@@ -337,7 +337,7 @@ body { font-variant-numeric: lining-nums; }
 #voir-tout { font-size: var(--t-detail); }
 
 /* Liste de mariage */
-.texte-liste { margin: 1.5rem 0 0; }
+.texte-liste { margin: 1.5rem 0 0; white-space: pre-line; }
 .virement { margin: 2rem auto 0; padding: 1.5rem 1.25rem; max-width: 26rem; text-align: center; border: 1px solid var(--filet); background: #fff; }
 .virement-intro { margin: 0 0 1.1rem; font-size: var(--t-detail); font-style: italic; color: var(--encre-douce); }
 .virement dl { margin: 0; }
