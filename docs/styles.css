@@ -178,18 +178,18 @@ body { font-variant-numeric: lining-nums; }
   left: 50%;
 }
 .section + .section::before {
-  width: 10rem;
+  width: min(20rem, 80%);
   height: 1px;
   transform: translateX(-50%);
   background: linear-gradient(to right,
-    transparent, #bdb9b0 20%, #bdb9b0 calc(50% - 0.7rem),
-    transparent calc(50% - 0.7rem), transparent calc(50% + 0.7rem),
-    #bdb9b0 calc(50% + 0.7rem), #bdb9b0 80%, transparent);
+    transparent, #bdb9b0 25%, #bdb9b0 calc(50% - 0.9rem),
+    transparent calc(50% - 0.9rem), transparent calc(50% + 0.9rem),
+    #bdb9b0 calc(50% + 0.9rem), #bdb9b0 75%, transparent);
 }
 .section + .section::after {
-  width: 9px;
-  height: 9px;
-  margin-top: -4px;
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
   transform: translateX(-50%);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23bdb9b0' d='M12 21.5C5.2 16.2 2 12.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4-3.2 7.6-10 12.9z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -265,6 +265,25 @@ body { font-variant-numeric: lining-nums; }
   .carte-jeu { width: 3.9rem; }
 }
 
+/* Entre deux éléments d'une même section : petit tiret centré, bien plus discret
+   que le séparateur à cœur qui marque la fin d'une section */
+.programme li, .hebergements li, .contacts li { position: relative; }
+.programme li + li::before,
+.hebergements li + li::before,
+.contacts li + li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2rem;
+  height: 1px;
+  background: var(--filet);
+  transform: translateX(-50%);
+}
+
+/* Le programme est aligné à gauche : le tiret se cale sur le début des titres */
+.programme li + li::before { left: 6.5rem; transform: none; }
+
 /* Programme */
 .programme { list-style: none; margin: 0; padding: 0; }
 .programme li {
@@ -272,9 +291,7 @@ body { font-variant-numeric: lining-nums; }
   grid-template-columns: 5.5rem 1fr;
   gap: 1rem;
   padding: 1.1rem 0;
-  border-bottom: 1px solid var(--filet);
 }
-.programme li:last-child { border-bottom: 0; }
 .programme .heure { font-style: italic; }
 .programme .titre { font-weight: 600; letter-spacing: 0.04em; }
 .programme .detail { display: block; font-size: var(--t-detail); color: var(--encre-douce); }
@@ -306,7 +323,7 @@ body { font-variant-numeric: lining-nums; }
 
 /* Hébergements */
 .hebergements { list-style: none; margin: 0 0 1.5rem; padding: 0; text-align: center; }
-.hebergements li { padding: 1.1rem 0; border-bottom: 1px solid var(--filet); }
+.hebergements li { padding: 1.1rem 0; }
 .hebergements .nom { display: block; font-weight: 600; letter-spacing: 0.04em; }
 .hebergements .detail { display: block; color: var(--encre-douce); font-size: var(--t-detail); }
 .hebergements .detail + .detail { font-style: italic; }
@@ -330,8 +347,7 @@ body { font-variant-numeric: lining-nums; }
 
 /* Contacts */
 .contacts { list-style: none; margin: 0; padding: 0; text-align: center; }
-.contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); font-size: var(--t-detail); }
-.contacts li:last-child { border-bottom: 0; }
+.contacts li { padding: 0.9rem 0; font-size: var(--t-detail); }
 .contacts .nom { display: block; font-weight: 600; letter-spacing: 0.04em; }
 .contacts .coordonnees { display: block; color: var(--encre-douce); overflow-wrap: anywhere; }
 
