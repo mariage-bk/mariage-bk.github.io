@@ -45,9 +45,10 @@
   <nav class="menu" id="infos" aria-label="Sections">
     <a href="#programme" data-t="menuProgramme">Programme</a>
     <a href="#lieux" data-section="lieux" data-t="menuLieu">Lieu</a>
-    <a href="#hebergement" data-section="hebergements" data-t="menuHebergement">Hébergement</a>
     <a href="#liste" data-section="listeMariage" data-t="menuListe">Liste</a>
     <a href="#reponse" data-t="menuRepondre">Répondre</a>
+    <a href="#hebergement" data-section="hebergements" data-t="menuHebergement">Hébergement</a>
+    <a href="#contact-section" data-t="menuContact">Contact</a>
   </nav>
 
   <main>
@@ -71,14 +72,6 @@
     <section id="lieux" class="section" data-section="lieux">
       <h2 data-t="titreLieu">Lieu</h2>
       <div class="cartes" data-list="lieux"></div>
-    </section>
-
-    <!-- HÉBERGEMENT -->
-    <section id="hebergement" class="section" data-section="hebergements">
-      <h2 data-t="titreHebergement">Hébergement</h2>
-      <p class="sous-titre"><span data-t="introHebergement"></span><br><span data-t="conseilHebergement"></span></p>
-      <ul class="hebergements" data-list="hebergements"></ul>
-      <p class="texte-centre"><button type="button" class="lien-bouton" id="voir-tout" aria-controls="hebergement" hidden></button></p>
     </section>
 
     <!-- LISTE DE MARIAGE -->
@@ -173,6 +166,14 @@
         <p data-t="clos1"></p>
         <p data-t="clos2"></p>
       </div>
+    </section>
+
+    <!-- HÉBERGEMENT -->
+    <section id="hebergement" class="section" data-section="hebergements">
+      <h2 data-t="titreHebergement">Hébergement</h2>
+      <p class="sous-titre"><span data-t="introHebergement"></span><br><span data-t="conseilHebergement"></span></p>
+      <ul class="hebergements" data-list="hebergements"></ul>
+      <p class="texte-centre"><button type="button" class="lien-bouton" id="voir-tout" aria-controls="hebergement" hidden></button></p>
     </section>
 
     <!-- CONTACT -->

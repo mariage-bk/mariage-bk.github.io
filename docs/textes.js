@@ -14,6 +14,7 @@ window.TEXTES = {
     menuHebergement: "Hébergement",
     menuListe: "Liste",
     menuRepondre: "Répondre",
+    menuContact: "Contact",
     photoAlt: "Les futurs mariés, enlacés et riant, devant une haie",
 
     titreProgramme: "Programme",
@@ -113,6 +114,7 @@ window.TEXTES = {
     menuHebergement: "Overnachten",
     menuListe: "Lijst",
     menuRepondre: "Antwoorden",
+    menuContact: "Contact",
     photoAlt: "Het bruidspaar, lachend in elkaars armen, voor een haag",
 
     titreProgramme: "Programma",

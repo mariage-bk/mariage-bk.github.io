@@ -144,6 +144,31 @@ a { color: inherit; }
   padding: 5rem 1.5rem 1rem;
   scroll-margin-top: 3rem;
 }
+/* Séparateur entre deux sections : trait fin, petit losange, trait fin */
+.section + .section { position: relative; }
+.section + .section::before,
+.section + .section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+}
+.section + .section::before {
+  width: 10rem;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(to right,
+    transparent, #bdb9b0 20%, #bdb9b0 calc(50% - 0.7rem),
+    transparent calc(50% - 0.7rem), transparent calc(50% + 0.7rem),
+    #bdb9b0 calc(50% + 0.7rem), #bdb9b0 80%, transparent);
+}
+.section + .section::after {
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: 1px solid #bdb9b0;
+  transform: translateX(-50%) rotate(45deg);
+}
 .section h2 {
   margin: 0 0 0.5rem;
   text-align: center;
