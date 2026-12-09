@@ -227,6 +227,34 @@
     });
   }
 
+  /* ---------- Menu : la section en cours de lecture est soulignée ---------- */
+  var menu = $(".menu");
+  var liensMenu = $$(".menu a[href^='#']");
+  function sectionEnCours() {
+    var repere = (menu ? menu.offsetHeight : 0) + window.innerHeight * 0.3;
+    var actif = null;
+    var visibles = liensMenu.filter(function (a) { return !a.hidden; });
+    visibles.forEach(function (a) {
+      var s = document.getElementById(a.getAttribute("href").slice(1));
+      if (s && !s.hidden && s.getBoundingClientRect().top <= repere) actif = a;
+    });
+    // Tout en bas de la page, la dernière section (courte) est forcément celle qu'on lit
+    var bas = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (bas && visibles.length) actif = visibles[visibles.length - 1];
+    liensMenu.forEach(function (a) {
+      if (a === actif) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  var attente = false;
+  function surDefilement() {
+    if (attente) return;
+    attente = true;
+    window.requestAnimationFrame(function () { attente = false; sectionEnCours(); });
+  }
+  window.addEventListener("scroll", surDefilement, { passive: true });
+  window.addEventListener("resize", surDefilement);
+
   // Masquer les sections vides
   function sectionVide(cle) {
     var v = C[cle];
@@ -257,6 +285,7 @@
   var dejaRepondu = $("#deja-repondu");
 
   appliquer();
+  sectionEnCours();
 
   // Formulaire clos après la date limite (aperçu possible avec ?apercu=clos)
   var apercuClos = /[?&]apercu=clos\b/.test(location.search);

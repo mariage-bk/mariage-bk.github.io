@@ -148,7 +148,8 @@ body { font-variant-numeric: lining-nums; }
   .menu { gap: 0.2rem 1rem; padding: 0.75rem 0.75rem; }
   .menu a { letter-spacing: 0.14em; }
 }
-.menu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.menu a:hover,
+.menu a[aria-current="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 /* ---------- Sections ---------- */
 .section {
