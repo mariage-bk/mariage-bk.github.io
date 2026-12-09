@@ -59,12 +59,10 @@ a { color: inherit; }
   display: block;
   width: min(calc(100% + 1.5rem), 44rem);
   height: auto;
-  margin: 0.4rem auto 0.6rem;
-  /* les lettres « oui » sont un peu à droite du centre du tracé : on recentre sur elles, comme sur le carton */
-  transform: translateX(-3.5%);
-  position: relative;
-  left: 50%;
-  translate: -50% 0;
+  /* Centrage robuste (zoom, toutes largeurs) : on part du milieu puis on recule de la moitié de l'image.
+     Les -3,5 % recentrent sur les lettres « oui », un peu à droite du centre du tracé, comme sur le carton. */
+  margin: 0.4rem 0 0.6rem 50%;
+  transform: translateX(-53.5%);
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -227,13 +225,62 @@ a { color: inherit; }
   text-underline-offset: 4px;
 }
 
-/* Listes simples (hébergement, contacts) */
-.liste-simple, .contacts { list-style: none; margin: 0; padding: 0; text-align: center; }
-.liste-simple li, .contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); }
-.liste-simple li:last-child, .contacts li:last-child { border-bottom: 0; }
-.liste-simple .nom, .contacts .nom { font-weight: 600; letter-spacing: 0.06em; }
-.liste-simple .detail { display: block; color: var(--encre-douce); font-style: italic; }
+/* Hébergements */
+.hebergements { list-style: none; margin: 0 0 1.5rem; padding: 0; text-align: center; }
+.hebergements li { padding: 1.1rem 0; border-bottom: 1px solid var(--filet); }
+.hebergements .nom { display: block; font-weight: 600; letter-spacing: 0.06em; }
+.hebergements .detail { display: block; color: var(--encre-douce); font-size: 1.02rem; }
+.hebergements .detail + .detail { font-style: italic; }
+.hebergements .lien { display: block; margin-top: 0.35rem; }
+.hebergements .lien a {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-underline-offset: 4px;
+}
+#voir-tout { font-size: 1.05rem; }
+
+/* Liste de mariage */
+.texte-liste { margin: 1.5rem 0 0; }
+.virement { margin: 2rem auto 0; padding: 1.5rem 1.25rem; max-width: 26rem; text-align: center; border: 1px solid var(--filet); background: #fff; }
+.virement-intro { margin: 0 0 1rem; font-style: italic; color: var(--encre-douce); }
+.virement dl { margin: 0; }
+.virement dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+.virement dd { margin: 0 0 0.8rem; font-variant-numeric: lining-nums; user-select: all; }
+.virement dd:last-child { margin-bottom: 0; }
+
+/* Contacts */
+.contacts { list-style: none; margin: 0; padding: 0; text-align: center; }
+.contacts li { padding: 0.9rem 0; border-bottom: 1px solid var(--filet); }
+.contacts li:last-child { border-bottom: 0; }
+.contacts .nom { font-weight: 600; letter-spacing: 0.06em; }
 .contacts a { text-underline-offset: 4px; }
+
+/* Choix de la langue (en haut à droite) */
+.langues {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: 1.25rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+  color: var(--filet);
+}
+.langues button {
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  padding: 0.5rem 0.35rem 0.5rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--encre-douce);
+  cursor: pointer;
+}
+.langues button[aria-pressed="true"] { color: var(--encre); text-decoration: underline; text-underline-offset: 5px; }
+.langues button:hover { color: var(--encre); }
 
 /* ---------- Formulaire ---------- */
 .section-reponse { padding-bottom: 3rem; }

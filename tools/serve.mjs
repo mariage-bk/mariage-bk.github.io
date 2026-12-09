@@ -1,11 +1,13 @@
 // Petit serveur local pour prévisualiser le site : npm run serve → http://localhost:8080
+// Version vin d'honneur : node tools/serve.mjs site-vin/docs 8081
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const racine = path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))), "docs");
-const port = Number(process.env.PORT) || 8080;
+const projet = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const racine = path.join(projet, process.argv[2] || "docs");
+const port = Number(process.argv[3] || process.env.PORT) || 8080;
 const types = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -14,6 +16,7 @@ const types = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".ico": "image/x-icon",
+  ".woff2": "font/woff2",
 };
 
 http.createServer(async (req, res) => {

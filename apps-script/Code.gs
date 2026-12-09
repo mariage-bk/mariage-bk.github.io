@@ -29,7 +29,10 @@ const ENTETES = [
   "Régime / allergies",
   "Contact",
   "Message",
+  "Invitation",
+  "Langue",
 ];
+const VIN = "Vin d'honneur";
 
 // Garde-fous contre les envois en masse (bien au-dessus d'un usage normal par les invités)
 const MAX_PAR_MINUTE = 20;
@@ -64,6 +67,8 @@ function doPost(e) {
       oui ? texte_(d.regime, 500) : "",
       texte_(d.contact, 200),
       texte_(d.message, 1000),
+      d.formule === "vin" ? VIN : "Complète",
+      d.langue === "nl" ? "NL" : "FR",
     ];
 
     const feuille = onglet_(ONGLET_REPONSES);
@@ -131,20 +136,25 @@ function installer() {
     ["A6", "Adultes présents", "B6", '=SUMIF(' + R + 'C2:C,"Oui",' + R + 'D2:D)'],
     ["A7", "Enfants présents", "B7", '=SUMIF(' + R + 'C2:C,"Oui",' + R + 'E2:E)'],
     ["A8", "Total personnes présentes", "B8", "=B6+B7"],
+    ["A9", "   dont invitées à la réception (dîner)", "B9",
+      '=SUMIFS(' + R + 'D2:D,' + R + 'C2:C,"Oui",' + R + 'J2:J,"<>' + VIN + '")+SUMIFS(' + R + 'E2:E,' + R + 'C2:C,"Oui",' + R + 'J2:J,"<>' + VIN + '")'],
+    ["A10", "   dont invitées au vin d'honneur seulement", "B10",
+      '=SUMIFS(' + R + 'D2:D,' + R + 'C2:C,"Oui",' + R + 'J2:J,"' + VIN + '")+SUMIFS(' + R + 'E2:E,' + R + 'C2:C,"Oui",' + R + 'J2:J,"' + VIN + '")'],
   ];
   indicateurs.forEach(function (x) {
     syn.getRange(x[0]).setValue(x[1]);
     F(x[2], x[3]);
   });
-  syn.getRange("A10").setValue("Doublons possibles (même nom envoyé plusieurs fois)");
-  syn.getRange("A11").setValue("→ Gardez la réponse la plus récente et supprimez l'ancienne ligne dans « Réponses » pour que les totaux restent justes.");
-  F("A12",
+  syn.getRange("A12").setValue("Doublons possibles (même nom envoyé plusieurs fois)");
+  syn.getRange("A13").setValue("→ Gardez la réponse la plus récente et supprimez l'ancienne ligne dans « Réponses » pour que les totaux restent justes.");
+  F("A14",
     '=IFERROR(FILTER(UNIQUE(' + R + 'B2:B),UNIQUE(' + R + 'B2:B)<>"",COUNTIF(' + R + 'B2:B,UNIQUE(' + R + 'B2:B))>1),"Aucun")'
   );
   syn.getRange("A1").setFontWeight("bold").setFontSize(14);
   syn.getRange("A3:A8").setFontWeight("bold");
-  syn.getRange("A10").setFontWeight("bold");
-  syn.getRange("A11").setFontStyle("italic").setFontColor("#666666");
+  syn.getRange("A9:A10").setFontWeight("normal").setFontStyle("italic");
+  syn.getRange("A12").setFontWeight("bold");
+  syn.getRange("A13").setFontStyle("italic").setFontColor("#666666");
 
   // Régimes et allergies, pour le traiteur
   syn.getRange("D1").setValue("Régimes / allergies (réponses « Oui »)").setFontWeight("bold").setFontSize(14);

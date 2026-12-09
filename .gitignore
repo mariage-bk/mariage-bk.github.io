@@ -2,3 +2,4 @@ node_modules/
 .claude/
 /*.jpg
 *.tsv
+/site-vin/

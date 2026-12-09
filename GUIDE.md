@@ -6,17 +6,16 @@ Trois étapes, environ 30 minutes au total. Les étapes 1 et 2 se font avec **vo
 
 ## Étape 0 — Compléter le contenu
 
-Ouvrez `docs/config.js` et remplacez tout ce qui est entre crochets `[…]` :
-- prénoms
-- programme
-- lieux
-- hébergements
-- liste de mariage
-- contacts
+Tout le contenu propre au mariage est dans `docs/config.js` : programme, lieu, hébergements, liste de mariage (IBAN, Wero), contacts.
+- Un texte s'écrit une fois (`"Château du Biez"`) ou dans les deux langues (`{ fr: "…", nl: "…" }`).
+- `null` masque une section.
+- Les textes fixes du site (boutons, formulaire, mentions RGPD) sont dans `docs/textes.js`, en français et en néerlandais.
 
-Une liste vide `[]` masque la section.
+### Deux versions du site
+- **Site principal** (`docs/`, https://mariage-bk.github.io/) : invités à toute la journée.
+- **Version vin d'honneur** (`site-vin/docs/`) : cérémonie et vin d'honneur seulement, sans hébergements, liste ni question sur les régimes. Elle est fabriquée à partir du site principal par `npm run build-vin` ; seules les différences sont dans `variantes/vin.js`. Elle doit être publiée sur **une autre adresse**, sans lien avec le site principal, et avoir son propre QR code.
 
-> ⚠️ Certains invités ne sont conviés qu'à la cérémonie. Dans le programme, formulez la partie dîner avec précaution, par exemple « Pour les invités conviés au dîner », ou retirez-la du site.
+Dans la Google Sheet, la colonne « Invitation » indique de quel site vient chaque réponse, et la Synthèse sépare les deux groupes.
 
 ---
 

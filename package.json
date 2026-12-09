@@ -5,7 +5,8 @@
   "description": "Mini-site de mariage avec formulaire de réponse et QR code pour le faire-part",
   "scripts": {
     "serve": "node tools/serve.mjs",
-    "qr": "node tools/make-qr.mjs"
+    "qr": "node tools/make-qr.mjs",
+    "build-vin": "node tools/build-vin.mjs"
   },
   "devDependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

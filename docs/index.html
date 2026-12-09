@@ -9,39 +9,45 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#fbfaf7">
-  <title>Notre mariage — 22 mai 2027</title>
-  <meta name="description" content="Toutes les informations sur notre mariage et le formulaire de réponse.">
-  <meta property="og:title" content="Notre mariage — 22 mai 2027">
-  <meta property="og:description" content="Toutes les informations sur notre mariage et le formulaire de réponse.">
+  <title>Katia &amp; Bruno — 22 mai 2027</title>
+  <meta name="description" content="Notre mariage : informations et réponse · Ons huwelijk: info en antwoord">
+  <meta property="og:title" content="Katia &amp; Bruno — 22 mai 2027">
+  <meta property="og:description" content="Notre mariage : informations et réponse · Ons huwelijk: info en antwoord">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/mrs-saint-delafield-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
+  <script src="textes.js"></script>
   <script src="config.js"></script>
 </head>
 <body>
 
   <!-- ACCUEIL -->
   <header class="hero" id="accueil">
+    <div class="langues" role="group" data-t-aria="langues" aria-label="Langue">
+      <button type="button" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" data-lang="nl" lang="nl" aria-label="Nederlands">NL</button>
+    </div>
     <div class="hero-inner">
       <p class="prenom" data-bind="prenom1"></p>
       <!-- Le « oui » calligraphié, retracé depuis le faire-part (tools/trace-oui.cjs) -->
       <img class="oui-calli" src="assets/oui.svg" width="1680" height="380" alt="oui">
       <p class="prenom" data-bind="prenom2"></p>
       <p class="date-lettres" data-bind="dateEnLettres"></p>
-      <a class="bouton bouton-clair" href="#reponse">Répondre</a>
-      <p class="avant-le">avant le <span data-bind="dateLimiteTexte"></span></p>
+      <a class="bouton bouton-clair" href="#reponse" data-t="repondre">Répondre</a>
+      <p class="avant-le" data-t="avantLe"></p>
     </div>
-    <a class="defiler" href="#infos" aria-label="Voir les informations">&#8595;</a>
+    <a class="defiler" href="#infos" data-t-aria="voirInfos" aria-label="Voir les informations">&#8595;</a>
   </header>
 
   <nav class="menu" id="infos" aria-label="Sections">
-    <a href="#programme">Programme</a>
-    <a href="#lieux">Lieux</a>
-    <a href="#hebergement" data-section="hebergements">Hébergement</a>
-    <a href="#liste" data-section="listeMariage">Liste</a>
-    <a href="#reponse">Répondre</a>
+    <a href="#programme" data-t="menuProgramme">Programme</a>
+    <a href="#lieux" data-section="lieux" data-t="menuLieu">Lieu</a>
+    <a href="#hebergement" data-section="hebergements" data-t="menuHebergement">Hébergement</a>
+    <a href="#liste" data-section="listeMariage" data-t="menuListe">Liste</a>
+    <a href="#reponse" data-t="menuRepondre">Répondre</a>
   </nav>
 
   <main>
@@ -51,128 +57,128 @@
            srcset="assets/photo-640.jpg 640w, assets/photo-1200.jpg 1200w"
            sizes="(min-width: 40rem) 26rem, calc(100vw - 4rem)"
            width="1200" height="1200" loading="lazy" decoding="async"
-           alt="Les futurs mariés, enlacés et riant, devant une haie">
+           data-t-alt="photoAlt" alt="">
     </figure>
 
     <!-- PROGRAMME -->
     <section id="programme" class="section">
-      <h2>Programme</h2>
+      <h2 data-t="titreProgramme">Programme</h2>
       <p class="sous-titre"><span data-bind="dateCourte"></span> · <span data-bind="ville"></span></p>
       <ol class="programme" data-list="programme"></ol>
     </section>
 
-    <!-- LIEUX -->
-    <section id="lieux" class="section">
-      <h2>Lieux</h2>
+    <!-- LIEU -->
+    <section id="lieux" class="section" data-section="lieux">
+      <h2 data-t="titreLieu">Lieu</h2>
       <div class="cartes" data-list="lieux"></div>
     </section>
 
     <!-- HÉBERGEMENT -->
     <section id="hebergement" class="section" data-section="hebergements">
-      <h2>Hébergement</h2>
-      <p class="sous-titre">Quelques adresses à proximité</p>
-      <ul class="liste-simple" data-list="hebergements"></ul>
+      <h2 data-t="titreHebergement">Hébergement</h2>
+      <p class="sous-titre"><span data-t="introHebergement"></span><br><span data-t="conseilHebergement"></span></p>
+      <ul class="hebergements" data-list="hebergements"></ul>
+      <p class="texte-centre"><button type="button" class="lien-bouton" id="voir-tout" aria-controls="hebergement" hidden></button></p>
     </section>
 
     <!-- LISTE DE MARIAGE -->
     <section id="liste" class="section" data-section="listeMariage">
-      <h2>Liste de mariage</h2>
-      <p class="texte-centre" data-bind="listeTexte"></p>
-      <p class="texte-centre"><a class="bouton" data-bind-href="listeLien" target="_blank" rel="noopener"></a></p>
+      <h2 data-t="titreListe">Liste de mariage</h2>
+      <p class="texte-centre texte-liste" data-bind="listeTexte"></p>
+      <div class="virement" id="virement" hidden>
+        <p class="virement-intro" data-t="introVirement"></p>
+        <dl id="virement-details"></dl>
+      </div>
+      <p class="texte-centre" id="liste-bouton" hidden><a class="bouton" id="liste-lien" target="_blank" rel="noopener"></a></p>
     </section>
 
     <!-- RÉPONSE -->
     <section id="reponse" class="section section-reponse">
-      <h2>Votre réponse</h2>
-      <p class="sous-titre">Merci de répondre avant le <span data-bind="dateLimiteTexte"></span>,<br>une seule réponse par invitation.</p>
+      <h2 data-t="titreReponse">Votre réponse</h2>
+      <p class="sous-titre"><span data-t="sousTitreReponse1"></span><br><span data-t="sousTitreReponse2"></span></p>
 
       <div class="deja-repondu" id="deja-repondu" hidden>
-        <p>Nous avons bien reçu votre réponse, merci&nbsp;!</p>
-        <button type="button" class="lien-bouton" id="nouvelle-reponse">Modifier ma réponse</button>
+        <p data-t="dejaRepondu"></p>
+        <button type="button" class="lien-bouton" id="nouvelle-reponse" data-t="modifier"></button>
       </div>
 
       <form id="formulaire" novalidate>
         <div class="champ">
-          <label for="noms">Nom(s) figurant sur l'invitation <span class="requis" aria-hidden="true">*</span></label>
-          <input id="noms" name="noms" type="text" autocomplete="name" maxlength="200" required
-                 placeholder="ex. Claire et Thomas Martin">
+          <label for="noms"><span data-t="labelNoms"></span> <span class="requis" aria-hidden="true">*</span></label>
+          <input id="noms" name="noms" type="text" autocomplete="name" maxlength="200" required data-t-ph="phNoms">
         </div>
 
         <fieldset class="champ">
-          <legend>Serez-vous des nôtres&nbsp;? <span class="requis" aria-hidden="true">*</span></legend>
+          <legend><span data-t="legendPresence"></span> <span class="requis" aria-hidden="true">*</span></legend>
           <div class="choix">
-            <label class="pastille"><input type="radio" name="presence" value="oui" required><span>Oui, avec joie</span></label>
-            <label class="pastille"><input type="radio" name="presence" value="non"><span>Non, à regret</span></label>
+            <label class="pastille"><input type="radio" name="presence" value="oui" required><span data-t="oui"></span></label>
+            <label class="pastille"><input type="radio" name="presence" value="non"><span data-t="non"></span></label>
           </div>
         </fieldset>
 
         <div id="si-oui" hidden>
           <div class="rangee">
             <div class="champ">
-              <label for="adultes">Adultes</label>
+              <label for="adultes" data-t="adultes"></label>
               <input id="adultes" name="adultes" type="number" inputmode="numeric" min="0" max="20" value="1">
             </div>
             <div class="champ">
-              <label for="enfants">Enfants</label>
+              <label for="enfants" data-t="enfants"></label>
               <input id="enfants" name="enfants" type="number" inputmode="numeric" min="0" max="20" value="0">
             </div>
           </div>
           <div class="champ">
-            <label for="invites">Prénom et nom de chaque personne présente <span class="requis" aria-hidden="true">*</span></label>
-            <textarea id="invites" name="invites" rows="3" maxlength="1000"
-                      placeholder="Une personne par ligne (indiquez l'âge des enfants)"></textarea>
+            <label for="invites"><span data-t="labelInvites"></span> <span class="requis" aria-hidden="true">*</span></label>
+            <textarea id="invites" name="invites" rows="3" maxlength="1000" data-t-ph="phInvites"></textarea>
           </div>
-          <div class="champ">
-            <label for="regime">Régime alimentaire ou allergies</label>
-            <textarea id="regime" name="regime" rows="2" maxlength="500"
-                      placeholder="ex. Thomas : végétarien"></textarea>
+          <div class="champ" id="champ-regime">
+            <label for="regime" data-t="labelRegime"></label>
+            <textarea id="regime" name="regime" rows="2" maxlength="500" data-t-ph="phRegime"></textarea>
           </div>
         </div>
 
         <div class="champ">
-          <label for="contact">E-mail ou téléphone <span class="facultatif">(facultatif)</span></label>
-          <input id="contact" name="contact" type="text" autocomplete="email" maxlength="200"
-                 placeholder="Pour vous tenir informés si besoin">
+          <label for="contact"><span data-t="labelContact"></span> <span class="facultatif" data-t="facultatif"></span></label>
+          <input id="contact" name="contact" type="text" autocomplete="email" maxlength="200" data-t-ph="phContact">
         </div>
 
         <div class="champ">
-          <label for="message">Un petit mot pour nous <span class="facultatif">(facultatif)</span></label>
+          <label for="message"><span data-t="labelMessage"></span> <span class="facultatif" data-t="facultatif"></span></label>
           <textarea id="message" name="message" rows="3" maxlength="1000"></textarea>
         </div>
 
         <!-- Piège à robots : invisible pour les invités -->
         <div class="piege" aria-hidden="true">
-          <label for="website">Ne pas remplir</label>
+          <label for="website" data-t="piege"></label>
           <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
         <p class="erreur" id="erreur" role="alert" aria-live="assertive"></p>
 
-        <button type="submit" class="bouton bouton-plein" id="envoyer">Envoyer ma réponse</button>
+        <button type="submit" class="bouton bouton-plein" id="envoyer" data-t="envoyer"></button>
 
         <p class="mention-form">
-          Vos réponses servent uniquement à l'organisation de notre mariage. Elles ne sont lues que par nous,
-          et seront supprimées au plus tard le <span data-bind="suppressionAvant"></span>.
-          <a href="#confidentialite">En savoir plus</a>
+          <span data-t="mentionForm"></span>
+          <a href="#confidentialite" data-t="enSavoirPlus"></a>
         </p>
       </form>
 
       <div class="merci" id="merci" hidden tabindex="-1">
-        <p class="merci-titre">Merci&nbsp;!</p>
+        <p class="merci-titre" data-t="merciTitre"></p>
         <p id="merci-texte"></p>
-        <p class="note-demo" id="note-demo" hidden>Mode démonstration&nbsp;: cette réponse n'a pas été enregistrée.</p>
+        <p class="note-demo" id="note-demo" data-t="noteDemo" hidden></p>
       </div>
 
       <div class="clos" id="clos" hidden>
-        <p>Les réponses en ligne sont closes depuis le <span data-bind="dateLimiteTexte"></span>.</p>
-        <p>Pour toute question, contactez-nous directement (voir ci-dessous).</p>
+        <p data-t="clos1"></p>
+        <p data-t="clos2"></p>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact-section" class="section">
-      <h2>Contact</h2>
-      <p class="sous-titre">Une question&nbsp;? N'hésitez pas.</p>
+      <h2 data-t="titreContact">Contact</h2>
+      <p class="sous-titre" data-t="sousTitreContact"></p>
       <ul class="contacts" data-list="contacts"></ul>
     </section>
   </main>
@@ -182,20 +188,20 @@
     <p><span data-bind="prenom1"></span> &amp; <span data-bind="prenom2"></span> · <span data-bind="dateCourte"></span></p>
 
     <details class="confidentialite" id="confidentialite">
-      <summary>Confidentialité &amp; données personnelles</summary>
+      <summary data-t="confTitre"></summary>
       <dl>
-        <dt>Qui</dt>
-        <dd><span data-bind="prenom1"></span> et <span data-bind="prenom2"></span>, à titre privé, pour l'organisation de notre mariage.</dd>
-        <dt>Quelles données</dt>
-        <dd>Uniquement ce que vous saisissez dans le formulaire&nbsp;: noms, présence, nombre de personnes, régime alimentaire ou allergies (si vous choisissez de les indiquer), et, si vous le souhaitez, vos coordonnées et un message.</dd>
-        <dt>Pourquoi</dt>
-        <dd>Organiser la réception&nbsp;: liste des invités, repas, informations pratiques. Rien n'est vendu, partagé ni utilisé à d'autres fins.</dd>
-        <dt>Où</dt>
-        <dd>Dans un tableur privé hébergé par Google, accessible à nous seuls. Le site est hébergé par GitHub. Il n'utilise ni cookie, ni mesure d'audience, ni publicité&nbsp;; votre navigateur garde seulement en mémoire, sur votre appareil, le fait que vous avez déjà répondu.</dd>
-        <dt>Combien de temps</dt>
-        <dd>Les réponses seront supprimées au plus tard le <span data-bind="suppressionAvant"></span>.</dd>
-        <dt>Vos droits</dt>
-        <dd>Vous pouvez à tout moment nous demander de consulter, corriger ou supprimer vos informations (voir «&nbsp;Contact&nbsp;» ci-dessus). Vous pouvez aussi vous adresser à l'autorité de protection des données de votre pays (APD en Belgique, CNIL en France).</dd>
+        <dt data-t="confQui"></dt>
+        <dd data-t="confQuiTexte"></dd>
+        <dt data-t="confQuoi"></dt>
+        <dd data-t="confQuoiTexte"></dd>
+        <dt data-t="confPourquoi"></dt>
+        <dd data-t="confPourquoiTexte"></dd>
+        <dt data-t="confOu"></dt>
+        <dd data-t="confOuTexte"></dd>
+        <dt data-t="confDuree"></dt>
+        <dd data-t="confDureeTexte"></dd>
+        <dt data-t="confDroits"></dt>
+        <dd data-t="confDroitsTexte"></dd>
       </dl>
     </details>
   </footer>
