@@ -72,9 +72,8 @@ window.MARIAGE = {
   //   trajet : minutes en voiture jusqu'au château ; aPied : minutes à pied (facultatif)
   //   prix : [minimum, maximum] par nuit, à titre indicatif
   hebergements: {
-    apercu: 7, // nombre d'adresses affichées avant « Voir toutes les adresses »
+    apercu: 3, // nombre d'adresses affichées avant « Voir toutes les adresses »
     liste: [
-      { nom: "Gîte La Grange du Château", type: "gite", commune: "Estaimbourg", trajet: 1, capacite: { fr: "10 à 12 pers.", nl: "10 tot 12 pers." }, prix: [250, 450], lien: "https://grangeduchateau.be/" },
       { nom: "Haras des Chartreux", type: "chambresHotes", commune: "Estaimpuis", trajet: 1, aPied: 5, capacite: { fr: "Couples ou petits groupes", nl: "Koppels of kleine groepen" }, prix: [90, 150], lien: "https://harasdeschartreux.be/" },
       { nom: "Au Détour du Trieu", type: "gite", commune: "Pecq", trajet: 5, capacite: { fr: "6 à 8 pers. (3 chambres)", nl: "6 tot 8 pers. (3 kamers)" }, prix: [150, 300], lien: "https://www.gite-audetourdutrieu.be/" },
       { nom: "Au Jardin du Trieu", type: "gite", commune: "Pecq", trajet: 5, capacite: { fr: "2 à 4 pers.", nl: "2 tot 4 pers." }, prix: [80, 140], lien: "https://www.gite-audetourdutrieu.be/gite-au-jardin-du-trieu-pecq-wallonie/" },
@@ -99,7 +98,6 @@ window.MARIAGE = {
       { nom: "Hôtel Côté Grange", type: "hotel", commune: { fr: "Tournai", nl: "Doornik" }, trajet: 20, capacite: { fr: "Chambres doubles ou familiales", nl: "Tweepersoons- of familiekamers" }, prix: [85, 135], lien: "https://www.cote-grange.be/" },
       { nom: "Les Camuches de la Banque", type: "appartements", commune: { fr: "Tournai", nl: "Doornik" }, trajet: 20, capacite: { fr: "2 à 6 pers.", nl: "2 tot 6 pers." }, prix: [95, 170], lien: "https://www.lescamuches.be/" },
       { nom: "Gîte de Tournai", type: "gite", commune: { fr: "Tournai", nl: "Doornik" }, trajet: 20, capacite: { fr: "4 à 6 pers.", nl: "4 tot 6 pers." }, prix: [90, 150], lien: "https://gitedetournai.be/" },
-      { nom: "La Grange du Riez", type: "giteAirbnb", commune: { fr: "Templeuve-en-Pévèle (France)", nl: "Templeuve-en-Pévèle (Frankrijk)" }, trajet: 40, capacite: { fr: "8 à 10 pers.", nl: "8 tot 10 pers." }, prix: [200, 350], lien: "https://www.airbnb.fr/rooms/1484774812654674118" },
     ],
   },
 
