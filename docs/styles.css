@@ -241,10 +241,10 @@ body { font-variant-numeric: lining-nums; }
    comme deux cartes tenues en main : même pivot, légèrement ouvertes vers la droite */
 .cartes-jeu {
   position: absolute;
-  top: -3.2rem;
-  right: 3.2rem;
-  width: 4rem;
-  height: 5.8rem;
+  top: -2.8rem;
+  right: 4.6rem;
+  width: 3.5rem;
+  height: 5.1rem;
   z-index: 0;
   pointer-events: none;
 }
@@ -252,7 +252,7 @@ body { font-variant-numeric: lining-nums; }
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 4rem;
+  width: 3.5rem;
   height: auto;
   border-radius: 0.3rem;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 6px 14px -8px rgba(0, 0, 0, 0.3);
@@ -261,8 +261,8 @@ body { font-variant-numeric: lining-nums; }
 .carte-jeu.roi  { transform: rotate(2deg); }
 .carte-jeu.dame { transform: rotate(18deg); }
 @media (min-width: 700px) {
-  .cartes-jeu { top: -3.6rem; right: 1.2rem; width: 4.5rem; height: 6.5rem; }
-  .carte-jeu { width: 4.5rem; }
+  .cartes-jeu { top: -3.1rem; right: 3.5rem; width: 3.9rem; height: 5.6rem; }
+  .carte-jeu { width: 3.9rem; }
 }
 
 /* Programme */
