@@ -1,6 +1,6 @@
 /*
  * Version « vin d'honneur » du site : invités conviés à la cérémonie et au vin d'honneur.
- * Ce fichier s'ajoute à la fin de docs/config.js (voir tools/build-vin.mjs) :
+ * Ce fichier est appliqué par-dessus docs/config.js (voir tools/build-vin.mjs) :
  * il ne contient que ce qui change par rapport au site principal.
  */
 (function (M) {
@@ -12,7 +12,13 @@
   // Pas de repas : pas de question sur le régime alimentaire
   M.formulaire = { regime: false };
 
-  // Sections propres à la soirée
+  // Hébergements : propres à la soirée
   M.hebergements = null;
-  M.listeMariage = null;
+
+  // Liste de mariage : les invités du vin d'honneur peuvent aussi participer.
+  // L'urne est évoquée pour « le jour du mariage » (et non « de la réception », réservée au dîner).
+  M.listeMariage.texte = {
+    fr: "Votre présence à nos côtés est notre plus beau cadeau. Pour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour du mariage.",
+    nl: "Jullie aanwezigheid is ons mooiste geschenk. Wie ons toch graag iets wil geven, vindt op onze trouwdag een cadeaudoos.",
+  };
 })(window.MARIAGE);

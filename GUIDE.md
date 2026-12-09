@@ -13,7 +13,7 @@ Tout le contenu propre au mariage est dans `docs/config.js` : programme, lieu, h
 
 ### Deux versions du site
 - **Site principal** (`docs/`, https://mariage-bk.github.io/) : invités à toute la journée.
-- **Version vin d'honneur** (`site-vin/docs/`, https://ceremonie-bk.github.io/, dépôt `ceremonie-bk/ceremonie-bk.github.io`) : cérémonie et vin d'honneur seulement, sans hébergements, liste ni question sur les régimes. Elle est fabriquée à partir du site principal par `npm run build-vin` ; seules les différences sont dans `variantes/vin.js`. Après une modification : `npm run build-vin`, puis publier le dossier `site-vin` (son propre dépôt git). Son QR code : `qr/qr-vin-d-honneur.svg`. ⛔ Cette adresse est imprimée : ne renommez ni l'organisation ni le dépôt.
+- **Version vin d'honneur** (`site-vin/docs/`, https://ceremonie-bk.github.io/, dépôt `ceremonie-bk/ceremonie-bk.github.io`) : cérémonie et vin d'honneur seulement, sans hébergements ni question sur les régimes. Elle est fabriquée à partir du site principal par `npm run build-vin` ; seules les différences sont dans `variantes/vin.js`. Après une modification : `npm run build-vin`, puis publier le dossier `site-vin` (son propre dépôt git). Son QR code : `qr/qr-vin-d-honneur.svg`. ⛔ Cette adresse est imprimée : ne renommez ni l'organisation ni le dépôt.
 
 Dans la Google Sheet, la colonne « Invitation » indique de quel site vient chaque réponse, et la Synthèse sépare les deux groupes.
 
