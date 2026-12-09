@@ -110,9 +110,9 @@ window.MARIAGE = {
       fr: "Votre présence à nos côtés est notre plus beau cadeau. Pour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour de la réception.",
       nl: "Jullie aanwezigheid is ons mooiste geschenk. Wie ons toch graag iets wil geven, vindt op de dag van het feest een cadeaudoos in de zaal.",
     },
-    iban: "",          // ex. "BE00 0000 0000 0000"
-    bic: "",           // facultatif
-    titulaire: "",     // ex. "Katia Demeester & Bruno Butruille"
+    iban: "FR76 4061 8804 7000 0404 8906 597",          // ex. "FR76 4061 8804 7000 0404 8906 597"
+    bic: "BOUS FRPP XXX",           // facultatif
+    titulaire: "Katia Demeester & Bruno Butruille",     // ex. "Katia Demeester & Bruno Butruille"
     communication: { fr: "Mariage Katia & Bruno", nl: "Huwelijk Katia & Bruno" },
     wero: "",          // numéro de téléphone ou e-mail associé à Wero
     lien: "",          // autre lien éventuel (cagnotte…), affiché en bouton
