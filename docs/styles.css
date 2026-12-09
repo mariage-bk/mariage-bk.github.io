@@ -439,6 +439,7 @@ textarea:focus { box-shadow: 0 0 0 1px var(--encre); }
 
 /* ---------- Pied de page ---------- */
 .pied { text-align: center; padding: 4rem 1rem 3rem; color: var(--encre-douce); font-size: var(--t-note); }
+.pied .credit { margin: -0.5rem 0 0; font-style: italic; }
 .oui-petit { display: block; width: 11rem; height: auto; margin: 0 auto 0.75rem; transform: translateX(-3.5%); }
 
 /* ---------- Mentions de confidentialité ---------- */

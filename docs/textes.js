@@ -16,6 +16,7 @@ window.TEXTES = {
     menuRepondre: "Répondre",
     menuContact: "Contact",
     photoAlt: "Les futurs mariés, enlacés et riant, devant une haie",
+    creditPhoto: "Photographie : Simon Ducoulombier",
 
     titreProgramme: "Programme",
     titreLieu: "Lieu",
@@ -116,6 +117,7 @@ window.TEXTES = {
     menuRepondre: "Antwoorden",
     menuContact: "Contact",
     photoAlt: "Het bruidspaar, lachend in elkaars armen, voor een haag",
+    creditPhoto: "Foto: Simon Ducoulombier",
 
     titreProgramme: "Programma",
     titreLieu: "Locatie",
