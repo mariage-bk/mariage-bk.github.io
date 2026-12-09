@@ -1,5 +1,6 @@
 // Génère le QR code du carton réponse, puis le relit pour vérifier qu'il mène bien à la bonne adresse.
 //   Utilisation : npm run qr -- https://mariage-bk.github.io/
+//   Autre nom de fichier : npm run qr -- https://ceremonie-bk.github.io/ qr-vin-d-honneur
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -23,8 +24,9 @@ const options = {
   color: { dark: "#000000", light: "#ffffff" },
 };
 
-const svgPath = path.join(dossier, "qr-reponse.svg");
-const pngPath = path.join(dossier, "qr-reponse.png");
+const nom = process.argv[3] || "qr-reponse";
+const svgPath = path.join(dossier, nom + ".svg");
+const pngPath = path.join(dossier, nom + ".png");
 
 await writeFile(svgPath, await QRCode.toString(url, { ...options, type: "svg" }));
 await QRCode.toFile(pngPath, url, { ...options, type: "png", width: 1500 });
