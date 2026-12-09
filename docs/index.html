@@ -54,11 +54,16 @@
   <main>
     <!-- PHOTO -->
     <figure class="photo">
-      <img src="assets/photo-640.jpg"
+      <img class="tirage" src="assets/photo-640.jpg"
            srcset="assets/photo-640.jpg 640w, assets/photo-1200.jpg 1200w"
            sizes="(min-width: 40rem) 26rem, calc(100vw - 4rem)"
            width="1200" height="1200" loading="lazy" decoding="async"
            data-t-alt="photoAlt" alt="">
+      <!-- La dame et le roi de cœur du faire-part, glissés derrière la photo -->
+      <div class="cartes-jeu" aria-hidden="true">
+        <img class="carte-jeu roi" src="assets/roi-de-coeur-200.webp" srcset="assets/roi-de-coeur-200.webp 200w, assets/roi-de-coeur-400.webp 400w" sizes="6rem" width="200" height="289" alt="" loading="lazy" decoding="async">
+        <img class="carte-jeu dame" src="assets/dame-de-coeur-200.webp" srcset="assets/dame-de-coeur-200.webp 200w, assets/dame-de-coeur-400.webp 400w" sizes="6rem" width="200" height="289" alt="" loading="lazy" decoding="async">
+      </div>
     </figure>
 
     <!-- PROGRAMME -->
