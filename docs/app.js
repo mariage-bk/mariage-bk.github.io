@@ -152,6 +152,12 @@
   function rendreListeMariage() {
     var L = C.listeMariage;
     if (!L) return;
+    // Une phrase par ligne : chacune se répartit joliment, sans mot seul en fin de ligne
+    var texte = $(".texte-liste");
+    texte.textContent = "";
+    (tr(L.texte) || "").split("\n").forEach(function (phrase) {
+      texte.appendChild(el("span", { texte: phrase }));
+    });
     var details = $("#virement-details");
     details.textContent = "";
     var lignes = [
@@ -161,8 +167,7 @@
     var affiche = false;
     lignes.forEach(function (x) {
       if (!rempli(x[1])) return;
-      details.appendChild(el("dt", { texte: T(x[0]) }));
-      details.appendChild(el("dd", { texte: x[1] }));
+      details.appendChild(el("div", {}, [el("dt", { texte: T(x[0]) }), el("dd", { texte: x[1] })]));
       if (x[0] === "iban" || x[0] === "wero") affiche = true;
     });
     $("#virement").hidden = !affiche;

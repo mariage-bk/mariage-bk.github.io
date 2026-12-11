@@ -168,6 +168,8 @@ body { font-variant-numeric: lining-nums; }
   padding: 5rem 1.5rem 1rem;
   scroll-margin-top: 3rem;
 }
+/* De l'air entre la fin d'une section et le séparateur qui suit */
+.section:not(:last-of-type) { padding-bottom: 3rem; }
 /* Séparateur entre deux sections : trait fin, petit cœur (clin d'œil aux cartes), trait fin */
 .section + .section { position: relative; }
 .section + .section::before,
@@ -337,13 +339,16 @@ body { font-variant-numeric: lining-nums; }
 #voir-tout { font-size: var(--t-detail); }
 
 /* Liste de mariage */
-.texte-liste { margin: 1.5rem 0 0; white-space: pre-line; }
-.virement { margin: 2rem auto 0; padding: 1.5rem 1.25rem; max-width: 26rem; text-align: center; border: 1px solid var(--filet); background: #fff; }
-.virement-intro { margin: 0 0 1.1rem; font-size: var(--t-detail); font-style: italic; color: var(--encre-douce); }
+.texte-liste { margin: 1.5rem 0 0; }
+.texte-liste span { display: block; text-wrap: balance; }
+.texte-liste span + span { margin-top: 0.6rem; }
+/* Coordonnées bancaires : sans cadre, une ligne par information, en gris, pour rester discrètes */
+.virement { margin: 2rem auto 0; text-align: center; color: var(--encre-douce); font-size: var(--t-detail); }
+.virement-intro { margin: 0 0 0.5rem; font-style: italic; text-wrap: balance; }
 .virement dl { margin: 0; }
-.virement dt { font-size: var(--t-etiquette); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--encre-douce); }
-.virement dd { margin: 0.1rem 0 0.9rem; font-size: var(--t-detail); letter-spacing: 0.03em; user-select: all; }
-.virement dd:last-child { margin-bottom: 0; }
+.virement dl div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 0.6rem; }
+.virement dt { font-size: var(--t-etiquette); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.virement dd { margin: 0; user-select: all; }
 
 /* Contacts */
 .contacts { list-style: none; margin: 0; padding: 0; text-align: center; }

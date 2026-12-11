@@ -18,7 +18,7 @@
   // Liste de mariage : les invités du vin d'honneur peuvent aussi participer.
   // L'urne est évoquée pour « le jour du mariage » (et non « de la réception », réservée au dîner).
   M.listeMariage.texte = {
-    fr: "Votre présence à nos côtés est notre plus beau cadeau.\nPour ceux qui souhaiteraient néanmoins nous gâter, une urne sera à votre disposition le jour du mariage.",
-    nl: "Jullie aanwezigheid is ons mooiste geschenk.\nWie ons toch graag iets wil geven, vindt op onze trouwdag een cadeaudoos.",
+    fr: "Votre présence à nos côtés est notre plus beau cadeau.\nSi vous souhaitez néanmoins nous gâter, vous nous aiderez à réaliser un rêve : un beau voyage en Asie.\nUne urne sera à votre disposition le jour du mariage.",
+    nl: "Jullie aanwezigheid is ons mooiste geschenk.\nWie ons toch graag iets wil geven, helpt ons een droom waar te maken: een mooie reis naar Azië.\nOp onze trouwdag staat er een cadeaudoos voor jullie klaar.",
   };
 })(window.MARIAGE);

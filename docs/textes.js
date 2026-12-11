@@ -46,7 +46,7 @@ window.TEXTES = {
     type_airbnbTinyHouse: "Tiny house (Airbnb)",
 
     titreListe: "Liste de mariage",
-    introVirement: "Si vous le préférez, vous pouvez aussi participer à distance :",
+    introVirement: "Si vous le préférez, vous pouvez aussi participer à distance :",
     iban: "IBAN",
     bic: "BIC",
     titulaire: "Bénéficiaire",
